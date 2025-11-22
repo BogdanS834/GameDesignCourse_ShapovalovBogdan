@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://u70deap1lamp"]
+
+[node name="Dock" type="Node2D"]
