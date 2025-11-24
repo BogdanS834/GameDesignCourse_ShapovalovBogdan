@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Session="*res://Scripts/session.gd"
+SceneTransition="*res://Scenes/Objects/scene_transition.tscn"
 
 [display]
 
@@ -25,6 +26,11 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[layer_names]
+
+2d_physics/layer_1="player"
+2d_physics/layer_8="boundary"
 
 [rendering]
 

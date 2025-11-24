@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://cy1dow0y8b5n3"]
+
+[ext_resource type="Script" uid="uid://cewiukn4f4lw" path="res://Scripts/ui_stats_layer.gd" id="1_lowva"]
+
+[node name="UiStatsLayer" type="CanvasLayer"]
+script = ExtResource("1_lowva")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="oxygen_label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "
+"
+
+[node name="depth_label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "
+"

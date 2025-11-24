@@ -1,13 +1,104 @@
-[gd_scene load_steps=2 format=3 uid="uid://cdywf0v8akbhs"]
+[gd_scene load_steps=9 format=3 uid="uid://cdywf0v8akbhs"]
 
 [ext_resource type="PackedScene" uid="uid://ccta7078shedy" path="res://Scenes/Objects/player.tscn" id="1_id5he"]
+[ext_resource type="Script" uid="uid://bi0xc370i2tqk" path="res://Scripts/sea.gd" id="1_q4knf"]
+[ext_resource type="PackedScene" uid="uid://cmoa82ynd424p" path="res://Scenes/UI/ui_interact_layer.tscn" id="3_ntvvp"]
+[ext_resource type="PackedScene" uid="uid://cy1dow0y8b5n3" path="res://Scenes/UI/ui_stats_layer.tscn" id="4_ahcs1"]
+[ext_resource type="PackedScene" uid="uid://c8uitsbc6y4rv" path="res://Scenes/UI/fishing_mini_game.tscn" id="5_ahcs1"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_id5he"]
+
+[sub_resource type="Gradient" id="Gradient_id5he"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.4491018, 0.88023955, 1)
+colors = PackedColorArray(6.738305e-07, 0.3442458, 0.49536562, 1, 0.029999971, 0.8545001, 1, 0.54901963, 0.41233742, 0.8414101, 0.94124216, 0.5169322, 1, 0.72848064, 0.7584898, 0.54901963)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_q4knf"]
+gradient = SubResource("Gradient_id5he")
 
 [node name="Sea" type="Node2D"]
+script = ExtResource("1_q4knf")
+
+[node name="FishingSpot" type="ColorRect" parent="."]
+z_index = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 531.0
+offset_top = 505.0
+offset_right = 571.0
+offset_bottom = 545.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SeaBoundary" type="StaticBody2D" parent="."]
+position = Vector2(4000, 1000)
+scale = Vector2(20, 5)
+collision_layer = 128
+
+[node name="BottomBorder" type="CollisionShape2D" parent="SeaBoundary"]
+position = Vector2(0, 200)
+shape = SubResource("WorldBoundaryShape2D_id5he")
+debug_color = Color(0.99999994, 0.0037542467, 0.08961395, 0.41960785)
+
+[node name="TopBorder" type="CollisionShape2D" parent="SeaBoundary"]
+position = Vector2(0, -200)
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_id5he")
+debug_color = Color(0.99999994, 0.0037542467, 0.08961395, 0.41960785)
+
+[node name="RightBorder" type="CollisionShape2D" parent="SeaBoundary"]
+position = Vector2(200, 0)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_id5he")
+debug_color = Color(0.99999994, 0.0037542467, 0.08961395, 0.41960785)
+
+[node name="LeftBorder" type="CollisionShape2D" parent="SeaBoundary"]
+position = Vector2(-200, 0)
+rotation = -4.712389
+shape = SubResource("WorldBoundaryShape2D_id5he")
+debug_color = Color(0.99999994, 0.0037542467, 0.08961395, 0.41960785)
+
+[node name="WaterFilter" type="TextureRect" parent="SeaBoundary"]
+z_index = 10
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 200.0
+offset_right = 200.0
+offset_bottom = 600.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5707964
+texture = SubResource("GradientTexture1D_q4knf")
+
+[node name="BackGround" type="ColorRect" parent="SeaBoundary"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.094574936, 0.55693114, 0.60417, 1)
 
 [node name="Player" parent="." instance=ExtResource("1_id5he")]
+z_index = 3
+position = Vector2(606, 247)
+acceleration = 200.0
+drag = 200.0
 
-[node name="ColorRect2" type="ColorRect" parent="."]
-offset_left = 220.0
-offset_top = 223.0
-offset_right = 260.0
-offset_bottom = 263.0
+[node name="UiInteractLayer" parent="." instance=ExtResource("3_ntvvp")]
+
+[node name="UiStatsLayer" parent="." instance=ExtResource("4_ahcs1")]
+
+[node name="FishingMiniGame" parent="." instance=ExtResource("5_ahcs1")]

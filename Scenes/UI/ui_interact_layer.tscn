@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3 uid="uid://cmoa82ynd424p"]
+
+[ext_resource type="Script" uid="uid://4hhfha2bgklj" path="res://Scripts/ui_interact_layer.gd" id="1_0ib80"]
+[ext_resource type="Script" uid="uid://cxi80ch4omgxr" path="res://Scripts/return_to_dock_button.gd" id="2_o1bgb"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_r475r"]
+device = -1
+physical_keycode = 69
+unicode = 101
+
+[sub_resource type="Shortcut" id="Shortcut_0ib80"]
+events = [SubResource("InputEventKey_r475r")]
+
+[node name="UiInteractLayer" type="CanvasLayer"]
+script = ExtResource("1_0ib80")
+
+[node name="ReturnToDockButton" type="Button" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -46.5
+offset_top = -31.0
+offset_right = 46.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 53
+disabled = true
+shortcut = SubResource("Shortcut_0ib80")
+text = "Return to dock [E]"
+script = ExtResource("2_o1bgb")
+
+[node name="StartFishingButton" type="Button" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -46.5
+offset_top = -31.0
+offset_right = 46.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 53
+disabled = true
+text = "Start fishing  [E]"
+
+[connection signal="pressed" from="ReturnToDockButton" to="ReturnToDockButton" method="_on_pressed"]

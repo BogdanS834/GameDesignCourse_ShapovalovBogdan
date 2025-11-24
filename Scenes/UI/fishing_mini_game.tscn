@@ -1,0 +1,79 @@
+[gd_scene load_steps=6 format=3 uid="uid://c8uitsbc6y4rv"]
+
+[ext_resource type="Script" uid="uid://b6m03yroevr2v" path="res://Scenes/UI/fishing_mini_game.gd" id="1_juf7w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_juf7w"]
+
+[sub_resource type="Gradient" id="Gradient_eldsk"]
+interpolation_mode = 1
+colors = PackedColorArray(0, 0.52799994, 0.88, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_juf7w"]
+gradient = SubResource("Gradient_eldsk")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f8i3k"]
+
+[node name="FishingMiniGame" type="CanvasLayer"]
+script = ExtResource("1_juf7w")
+target_speed = 100
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11686466, 0.17574665, 0.23154536, 1)
+
+[node name="FishingBar" type="ColorRect" parent="."]
+offset_left = 541.0
+offset_top = 462.0
+offset_right = 941.0
+offset_bottom = 502.0
+color = Color(1, 0.87733334, 0.77, 1)
+
+[node name="Cursor" type="ColorRect" parent="FishingBar"]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 40.0
+color = Color(0.6212704, 0.7938463, 0.30939886, 1)
+
+[node name="Area2D" type="Area2D" parent="FishingBar/Cursor"]
+position = Vector2(40, 20)
+scale = Vector2(4, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FishingBar/Cursor/Area2D"]
+shape = SubResource("RectangleShape2D_juf7w")
+
+[node name="Target" type="TextureRect" parent="FishingBar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.054999962
+anchor_top = 0.5
+anchor_right = 0.054999962
+anchor_bottom = 0.5
+offset_left = -21.999985
+offset_top = -20.0
+offset_right = 18.000015
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_juf7w")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Area2D" type="Area2D" parent="FishingBar/Target"]
+position = Vector2(20, 20)
+scale = Vector2(1.995, 1.995)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FishingBar/Target/Area2D"]
+shape = SubResource("CircleShape2D_f8i3k")
+
+[node name="ProgressBar" type="ColorRect" parent="FishingBar"]
+layout_mode = 1
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = -5.0

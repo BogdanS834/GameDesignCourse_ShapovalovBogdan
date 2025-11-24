@@ -1,13 +1,16 @@
-[gd_scene load_steps=4 format=3 uid="uid://ccta7078shedy"]
+[gd_scene load_steps=3 format=3 uid="uid://ccta7078shedy"]
 
-[ext_resource type="PackedScene" uid="uid://cy1dow0y8b5n3" path="res://Scenes/Objects/player_interface.tscn" id="1_4qkr3"]
-[ext_resource type="Script" uid="uid://bxcm7ck1qphai" path="res://Scenes/Objects/player.gd" id="1_kvv6r"]
+[ext_resource type="Script" uid="uid://bxcm7ck1qphai" path="res://Scripts/player.gd" id="1_kvv6r"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhgpk"]
 height = 48.0
 
 [node name="Player" type="CharacterBody2D"]
+collision_mask = 128
 script = ExtResource("1_kvv6r")
+max_speed = 200.0
+aceleration = 200.0
+demping = 150.0
 
 [node name="ColorRect" type="ColorRect" parent="."]
 anchors_preset = 8
@@ -21,12 +24,15 @@ offset_right = 23.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(23, 10)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_bhgpk")
 
-[node name="PlayerInterface" parent="." instance=ExtResource("1_4qkr3")]
-
 [node name="Camera" type="Camera2D" parent="."]
+limit_left = 0
+limit_top = 0
+limit_right = 8000
+limit_bottom = 2000
 position_smoothing_enabled = true
