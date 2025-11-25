@@ -2,15 +2,21 @@
 
 [ext_resource type="Script" uid="uid://bxcm7ck1qphai" path="res://Scripts/player.gd" id="1_kvv6r"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhgpk"]
-height = 48.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4qkr3"]
+size = Vector2(20, 46)
 
 [node name="Player" type="CharacterBody2D"]
 collision_mask = 128
 script = ExtResource("1_kvv6r")
 max_speed = 200.0
-aceleration = 200.0
-demping = 150.0
+
+[node name="DetectionArea" type="Area2D" parent="."]
+rotation = 1.5707964
+collision_layer = 0
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("RectangleShape2D_4qkr3")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 anchors_preset = 8
@@ -26,13 +32,13 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(23, 10)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_bhgpk")
-
 [node name="Camera" type="Camera2D" parent="."]
 limit_left = 0
 limit_top = 0
 limit_right = 8000
 limit_bottom = 2000
 position_smoothing_enabled = true
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_4qkr3")

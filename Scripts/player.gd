@@ -6,12 +6,22 @@ extends CharacterBody2D
 @export var drag: float
 @export var max_speed: float
 
+enum PlayerState{
+	SWIMING,
+	FISHING
+}
+
+var state = PlayerState.SWIMING
+
 func _physics_process(delta: float) -> void:
 	
 	var direction = Vector2(
 		Input.get_axis("ui_left", "ui_right"),
 		Input.get_axis("ui_up", "ui_down")
-	)		
+	)
+	if state == PlayerState.FISHING:
+		direction = Vector2.ZERO
+		
 	if direction:
 		velocity += direction * acceleration * delta 
 	else:
@@ -21,4 +31,3 @@ func _physics_process(delta: float) -> void:
 	rotation = deg_to_rad(velocity.x / max_speed * 30)
 	
 	move_and_slide()
-	

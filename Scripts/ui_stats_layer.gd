@@ -1,12 +1,15 @@
 extends CanvasLayer
 
-@onready var oxygen_label = $VBoxContainer/oxygen_label
-@onready var depth_label = $VBoxContainer/depth_label
-# Called when the node enters the scene tree for the first time.
+@onready var depth_value_label = $VBoxContainer/Depth/ValueLabel
+@onready var earned_money_value_label = $VBoxContainer/EarnedMoney/ValueLabel
+@onready var oxygen_value_label = $VBoxContainer/Oxygen/ValueLabel
+
 
 func update_stat(name: String, value: Variant):
 	match name:
 		"oxygen":
-			oxygen_label.text = str(int(value))
+			oxygen_value_label.text = str(int(value))
 		"depth":
-			depth_label.text = str(int(value / 10))
+			depth_value_label.text = str(int(value / 10))
+		"earned_money":
+			earned_money_value_label.text = (str(int(value)))

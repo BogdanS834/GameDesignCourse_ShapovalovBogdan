@@ -4,14 +4,10 @@ const SAVE_PATH = "user://save.json"
 const DEFAULT_STATS = {
 	"money": 0,
 	"oxygen_level": 0,
-	"hull_level": 0,
-	"trunk_level": 0,
-	"tools_level": 0,
-	"trunk": [],
-	"journal": []
+	"hull_level": 0
 }
 
-var stats: Dictionary
+var stats: Dictionary = DEFAULT_STATS.duplicate_deep()
 
 func save_progress():
 	var file = FileAccess.open(Session.SAVE_PATH, FileAccess.WRITE)

@@ -3,11 +3,9 @@ extends CanvasLayer
 @onready var fishing_bar = $FishingBar
 @onready var target = $FishingBar/Target
 @onready var cursor = $FishingBar/Cursor
-@onready var target_area = $FishingBar/Target/Area2D
-@onready var cursor_area = $FishingBar/Cursor/Area2D
 @onready var progress_bar = $FishingBar/ProgressBar
 
-@export var cursor_acceleration = 30
+@export var cursor_acceleration = 30	
 @export var cursor_deceleration = 15
 @export var target_speed = 500
 @export var progress_increment = 0.1
@@ -25,7 +23,7 @@ var target_desination: Vector2
 var playing = false
 
 func _ready():
-	start_mini_game()
+	#start_mini_game()
 	pass
 	
 func start_mini_game():
@@ -33,11 +31,12 @@ func start_mini_game():
 	target_desination = Vector2.ZERO.lerp(target_max_position, 0.5)
 	target.position = target_desination
 	progress = 0.5
-	
+	visible = true
 	playing = true
 
 func _end_mini_game(success: bool):
 	playing = false
+	visible = false
 	finished.emit(success)
 
 func _process(delta: float) -> void:
@@ -59,12 +58,11 @@ func _process(delta: float) -> void:
 		target_desination = (Vector2.ZERO.lerp(target_max_position, randf_range(0, 1)))
 	target.position = target.position.move_toward(target_desination, target_speed * delta)
 	
-	if cursor_area.overlaps_area(target_area):
+	if abs(target.position.x - cursor.position.x) < cursor.size.x:
 		progress += progress_increment * delta
 	else:
 		progress -= progress_decrement * delta
 		
-	print(progress)
 	progress_bar.size.x = fishing_bar.size.x * progress
 	if progress >= 1:
 		_end_mini_game(true)
