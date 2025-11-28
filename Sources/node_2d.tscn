@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://cepfyjmmdhtdd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1cp46"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(199, 66.00001)
+rotation = -0.20140006
+scale = Vector2(25.510275, 0.66103244)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_1cp46")
+
+[node name="Area2D2" type="Area2D" parent="."]
+position = Vector2(199, 66.00001)
+scale = Vector2(23.259106, 0.9858717)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2(-0.68790245, -174.4649)
+scale = Vector2(1.0310718, 2.7237573)
+shape = SubResource("RectangleShape2D_1cp46")
+debug_color = Color(0.81700695, 0.3941986, 0.27030542, 0.41960785)
+
+[node name="Camera2D" type="Camera2D" parent="."]
