@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 		
 	for area in overlaping_areas:
 		get_class()
-		if area.get_parent().name == "FishingSpot" and player.state != player.PlayerState.FISHING:
+		if area.get_parent().name.contains("FishingSpot") and player.state != player.PlayerState.FISHING:
 			action_to_enable = "start_fishing"
 			break
 	

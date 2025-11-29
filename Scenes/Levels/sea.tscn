@@ -1,12 +1,12 @@
-[gd_scene load_steps=10 format=3 uid="uid://cdywf0v8akbhs"]
+[gd_scene load_steps=11 format=3 uid="uid://cdywf0v8akbhs"]
 
 [ext_resource type="PackedScene" uid="uid://ccta7078shedy" path="res://Scenes/Objects/player.tscn" id="1_id5he"]
 [ext_resource type="Script" uid="uid://bi0xc370i2tqk" path="res://Scripts/sea.gd" id="1_q4knf"]
 [ext_resource type="PackedScene" uid="uid://cmoa82ynd424p" path="res://Scenes/UI/ui_interact_layer.tscn" id="3_ntvvp"]
 [ext_resource type="PackedScene" uid="uid://cy1dow0y8b5n3" path="res://Scenes/UI/ui_stats_layer.tscn" id="4_ahcs1"]
 [ext_resource type="PackedScene" uid="uid://c8uitsbc6y4rv" path="res://Scenes/UI/ui_fishing_mini_game.tscn" id="5_ahcs1"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahcs1"]
+[ext_resource type="PackedScene" uid="uid://bkip78sn2kg7s" path="res://Scenes/Objects/FishingSpot.tscn" id="6_71qxd"]
+[ext_resource type="AudioStream" uid="uid://c42perq6b2won" path="res://Sources/oceanic-depths-259276.mp3" id="7_bamg0"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_id5he"]
 
@@ -20,31 +20,6 @@ gradient = SubResource("Gradient_id5he")
 
 [node name="Sea" type="Node2D"]
 script = ExtResource("1_q4knf")
-
-[node name="FishingSpot" type="ColorRect" parent="."]
-z_index = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 531.0
-offset_top = 505.0
-offset_right = 571.0
-offset_bottom = 545.0
-grow_horizontal = 2
-grow_vertical = 2
-metadata/rarity = 0
-metadata/subname = "fishing_spot"
-
-[node name="InteractArea" type="Area2D" parent="FishingSpot"]
-position = Vector2(20, 20)
-scale = Vector2(2.02, 2.02)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Collider" type="CollisionShape2D" parent="FishingSpot/InteractArea"]
-shape = SubResource("RectangleShape2D_ahcs1")
 
 [node name="SeaBoundary" type="StaticBody2D" parent="."]
 position = Vector2(4000, 1000)
@@ -75,7 +50,6 @@ shape = SubResource("WorldBoundaryShape2D_id5he")
 debug_color = Color(0.99999994, 0.0037542467, 0.08961395, 0.41960785)
 
 [node name="WaterFilter" type="TextureRect" parent="SeaBoundary"]
-visible = false
 z_index = 10
 anchors_preset = 8
 anchor_left = 0.5
@@ -92,7 +66,6 @@ rotation = -1.5707964
 texture = SubResource("GradientTexture1D_q4knf")
 
 [node name="BackGround" type="ColorRect" parent="SeaBoundary"]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -118,6 +91,45 @@ drag = 200.0
 [node name="UiStatsLayer" parent="." instance=ExtResource("4_ahcs1")]
 
 [node name="UiFishingMiniGame" parent="." instance=ExtResource("5_ahcs1")]
+
+[node name="FishingSpots" type="Node2D" parent="."]
+
+[node name="FishingSpot" parent="FishingSpots" instance=ExtResource("6_71qxd")]
+position = Vector2(396.00006, 445)
+scale = Vector2(0.63432896, 0.79810464)
+
+[node name="FishingSpot2" parent="FishingSpots" instance=ExtResource("6_71qxd")]
+position = Vector2(1097, 273)
+scale = Vector2(0.63432896, 0.79810464)
+
+[node name="FishingSpot3" parent="FishingSpots" instance=ExtResource("6_71qxd")]
+position = Vector2(1097, 273)
+scale = Vector2(0.63432896, 0.79810464)
+
+[node name="FishingSpot4" parent="FishingSpots" instance=ExtResource("6_71qxd")]
+position = Vector2(1322.0001, 495)
+scale = Vector2(0.63432896, 0.79810464)
+
+[node name="FishingSpot5" parent="FishingSpots" instance=ExtResource("6_71qxd")]
+position = Vector2(814.0001, 856)
+scale = Vector2(0.63432896, 0.79810464)
+
+[node name="FishingSpot6" parent="FishingSpots" instance=ExtResource("6_71qxd")]
+position = Vector2(1590, 948.00006)
+scale = Vector2(0.63432896, 0.79810464)
+
+[node name="FishingSpot7" parent="FishingSpots" instance=ExtResource("6_71qxd")]
+position = Vector2(1811, 186)
+scale = Vector2(0.63432896, 0.79810464)
+
+[node name="FishingSpot8" parent="FishingSpots" instance=ExtResource("6_71qxd")]
+position = Vector2(2220, 423)
+scale = Vector2(0.63432896, 0.79810464)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_bamg0")
+autoplay = true
+parameters/looping = true
 
 [connection signal="return_to_dock_button_pressed" from="UiInteractLayer" to="." method="_return_to_dock"]
 [connection signal="start_fishing_button_pressed" from="UiInteractLayer" to="." method="_start_fising_mini_game"]

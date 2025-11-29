@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://bkip78sn2kg7s"]
+
+[ext_resource type="Texture2D" uid="uid://dtu62sw5jqp2j" path="res://Sources/fishing-spot-removebg-preview.png" id="1_y4lws"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahcs1"]
+
+[node name="FishingSpot" type="Sprite2D"]
+texture = ExtResource("1_y4lws")
+region_enabled = true
+region_rect = Rect2(0, 60, 200, 125)
+
+[node name="InteractArea" type="Area2D" parent="."]
+position = Vector2(2, 1.0000019)
+scale = Vector2(11.45194, 5.913575)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape2D" parent="InteractArea"]
+shape = SubResource("RectangleShape2D_ahcs1")

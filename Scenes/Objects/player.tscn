@@ -1,36 +1,25 @@
-[gd_scene load_steps=3 format=3 uid="uid://ccta7078shedy"]
+[gd_scene load_steps=4 format=3 uid="uid://ccta7078shedy"]
 
 [ext_resource type="Script" uid="uid://bxcm7ck1qphai" path="res://Scripts/player.gd" id="1_kvv6r"]
+[ext_resource type="Texture2D" uid="uid://be1s2timci6tc" path="res://Sources/Submarine-removebg-preview.png" id="2_kvv6r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4qkr3"]
 size = Vector2(20, 46)
 
 [node name="Player" type="CharacterBody2D"]
+scale = Vector2(2.9674149, 2.9674149)
 collision_mask = 128
 script = ExtResource("1_kvv6r")
 max_speed = 200.0
 
 [node name="DetectionArea" type="Area2D" parent="."]
 rotation = 1.5707964
+scale = Vector2(1, 0.514729)
 collision_layer = 0
 collision_mask = 2
 
 [node name="Collider" type="CollisionShape2D" parent="DetectionArea"]
 shape = SubResource("RectangleShape2D_4qkr3")
-
-[node name="ColorRect" type="ColorRect" parent="."]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -23.0
-offset_top = -10.0
-offset_right = 23.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(23, 10)
 
 [node name="Camera" type="Camera2D" parent="."]
 limit_left = 0
@@ -41,4 +30,9 @@ position_smoothing_enabled = true
 
 [node name="Collider" type="CollisionShape2D" parent="."]
 rotation = 1.5707964
+scale = Vector2(1.0000007, 0.5343301)
 shape = SubResource("RectangleShape2D_4qkr3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.13066915, 0.13066915)
+texture = ExtResource("2_kvv6r")

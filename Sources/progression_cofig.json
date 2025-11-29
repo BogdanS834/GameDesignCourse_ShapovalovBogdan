@@ -1,29 +1,29 @@
 {
 	"oxygen": [
 		{
-			"value": 100.0,
+			"value": 400.0,
 			"cost": 0.0
 		},
 		{
-			"value": 200.0,
+			"value": 800.0,
 			"cost": 100.0
 		},
 		{
-			"value": 500.0,
+			"value": 1200.0,
 			"cost": 250.0
 		}
 	],
 	"hull": [
 		{
-			"value": 100.0,
+			"value": 50.0,
 			"cost": 0.0
 		},
 		{
-			"value": 200.0,
+			"value": 120.0,
 			"cost": 100.0
 		},
 		{
-			"value": 500.0,
+			"value": 200.0,
 			"cost": 250.0
 		}
 	]
